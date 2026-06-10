@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { scroll-behavior: smooth; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: #050a14;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+.pixel { font-family: 'Press Start 2P', monospace; }
+.mono  { font-family: 'JetBrains Mono', monospace; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #050a14; }
+::-webkit-scrollbar-thumb { background: #00e5ff; border-radius: 0; }
+
+/* ── Pixel grid bg ── */
+.pixel-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Scanline overlay ── */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.07) 2px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── Pixel border ── */
+.pixel-border {
+  border: 2px solid #00e5ff;
+  box-shadow: 4px 4px 0 0 rgba(0, 229, 255, 0.3), inset 0 0 20px rgba(0, 229, 255, 0.05);
+}
+
+.pixel-border-green {
+  border: 2px solid #39d353;
+  box-shadow: 4px 4px 0 0 rgba(57, 211, 83, 0.3);
+}
+
+.pixel-border-gold {
+  border: 2px solid #ffd700;
+  box-shadow: 4px 4px 0 0 rgba(255, 215, 0, 0.3);
+}
+
+/* ── Game card ── */
+.game-card {
+  background: #0a1628;
+  border: 2px solid rgba(0, 229, 255, 0.25);
+  border-radius: 2px;
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.game-card:hover {
+  border-color: #00e5ff;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.15), 4px 4px 0 0 rgba(0, 229, 255, 0.25);
+}
+
+/* ── Corner decorations on game card ── */
+.game-card-corner::before,
+.game-card-corner::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  border-color: #00e5ff;
+  border-style: solid;
+}
+.game-card-corner::before { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+.game-card-corner::after  { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+/* ── Gradient text ── */
+.neon-text {
+  color: #00e5ff;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 30px rgba(0, 229, 255, 0.4);
+}
+.green-text { color: #39d353; text-shadow: 0 0 10px rgba(57, 211, 83, 0.6); }
+.gold-text  { color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.6); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #00e5ff 0%, #39d353 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── HP / XP bars ── */
+.stat-bar-track {
+  background: #0d1929;
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 0;
+  height: 12px;
+  overflow: hidden;
+  position: relative;
+}
+.stat-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.stat-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: rgba(255,255,255,0.6);
+}
+.stat-bar-hp { background: linear-gradient(90deg, #39d353, #00e5ff); box-shadow: 0 0 8px rgba(57,211,83,0.5); }
+.stat-bar-exp { background: linear-gradient(90deg, #a855f7, #ec4899); box-shadow: 0 0 8px rgba(168,85,247,0.5); }
+.stat-bar-skill { background: linear-gradient(90deg, #00e5ff, #06b6d4); box-shadow: 0 0 6px rgba(0,229,255,0.4); }
+
+/* ── Buttons ── */
+.btn-game {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  background: #00e5ff;
+  color: #050a14;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 #0891b2;
+  transition: all 0.1s;
+  text-transform: uppercase;
+}
+.btn-game:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 #0891b2; }
+.btn-game:active { transform: translate(4px, 4px); box-shadow: none; }
+
+.btn-game-outline {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  background: transparent;
+  color: #00e5ff;
+  border: 2px solid #00e5ff;
+  padding: 10px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 rgba(0, 229, 255, 0.3);
+  transition: all 0.1s;
+}
+.btn-game-outline:hover { background: rgba(0,229,255,0.1); transform: translate(2px,2px); box-shadow: 2px 2px 0 0 rgba(0,229,255,0.3); }
+
+/* ── Section hidden/visible ── */
+.section-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section-visible { opacity: 1; transform: translateY(0); }
+
+.stagger-child {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.stagger-parent.section-visible .stagger-child { opacity: 1; transform: translateY(0); }
+.stagger-parent.section-visible .stagger-child:nth-child(1) { transition-delay: 0.05s; }
+.stagger-parent.section-visible .stagger-child:nth-child(2) { transition-delay: 0.12s; }
+.stagger-parent.section-visible .stagger-child:nth-child(3) { transition-delay: 0.19s; }
+.stagger-parent.section-visible .stagger-child:nth-child(4) { transition-delay: 0.26s; }
+.stagger-parent.section-visible .stagger-child:nth-child(5) { transition-delay: 0.33s; }
+.stagger-parent.section-visible .stagger-child:nth-child(6) { transition-delay: 0.40s; }
+
+/* ── Tech tag ── */
+.game-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
+  padding: 3px 10px;
+  border-radius: 0;
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.game-tag:hover { background: rgba(0,229,255,0.18); }
+
+/* ── Glitch animation ── */
+@keyframes glitch {
+  0%, 100% { clip-path: none; transform: none; }
+  5%  { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0); }
+  10% { clip-path: inset(60% 0 10% 0); transform: translate(4px, 0); }
+  15% { clip-path: none; transform: none; }
+  80% { clip-path: none; transform: none; }
+  85% { clip-path: inset(40% 0 40% 0); transform: translate(3px, 0); color: #39d353; }
+  90% { clip-path: none; transform: none; color: inherit; }
+}
+.glitch { animation: glitch 4s 2s ease-in-out infinite; }
+
+/* ── Blink cursor ── */
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+.cursor::after { content: '_'; animation: blink 0.8s step-end infinite; color: #00e5ff; }
+
+/* ── Float / bob animation ── */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+.bob { animation: bob 2s ease-in-out infinite; }
+
+/* ── Walk animation (for robot) ── */
+@keyframes walkCycle {
+  0%   { transform: translateY(0) rotate(0deg); }
+  25%  { transform: translateY(-3px) rotate(-1deg); }
+  50%  { transform: translateY(0) rotate(0deg); }
+  75%  { transform: translateY(-3px) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.robot-walk { animation: walkCycle 0.4s ease-in-out infinite; }
+
+@keyframes robotIdle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+.robot-idle { animation: robotIdle 2s ease-in-out infinite; }
+
+/* ── Pulse glow ── */
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px #00e5ff); }
+  50%       { filter: drop-shadow(0 0 16px #00e5ff) drop-shadow(0 0 30px rgba(0,229,255,0.4)); }
+}
+.glow-pulse { animation: pulseGlow 2s ease-in-out infinite; }
+
+/* ── Typewriter ── */
+@keyframes fadeInChar { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Speech bubble ── */
+.speech-bubble {
+  background: #0a1628;
+  border: 2px solid #00e5ff;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,229,255,0.2), 4px 4px 0 0 rgba(0,229,255,0.3);
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 24px;
+  border: 6px solid transparent;
+  border-top-color: #00e5ff;
+}
+.speech-bubble-right::after {
+  left: auto;
+  right: 24px;
+}
+
+/* ── Game section label ── */
+.stage-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.45rem;
+  color: #00e5ff;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ── Pixelated divider ── */
+.pixel-divider {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #00e5ff 0, #00e5ff 6px, transparent 6px, transparent 12px);
+  opacity: 0.3;
+}
+
+/* ── Mission card ── */
+.mission-card {
+  background: #0a1628;
+  border: 2px solid rgba(0, 229, 255, 0.2);
+  border-radius: 2px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.mission-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.mission-card:hover {
+  border-color: #00e5ff;
+  box-shadow: 0 0 30px rgba(0,229,255,0.1), 4px 4px 0 0 rgba(0,229,255,0.25);
+  transform: translate(-2px, -2px);
+}
+.mission-card:hover::before { opacity: 1; }
+
+/* ── HUD bar ── */
+.hud-bar {
+  background: rgba(5, 10, 20, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+/* ── Achievement badge ── */
+.achievement-badge {
+  background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,165,0,0.04));
+  border: 2px solid rgba(255,215,0,0.3);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.achievement-badge:hover {
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255,215,0,0.15), 4px 4px 0 0 rgba(255,215,0,0.25);
+  transform: translate(-2px,-2px);
+}
+
+/* ── Terminal ── */
+.terminal {
+  background: #030810;
+  border: 2px solid rgba(57, 211, 83, 0.4);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(57, 211, 83, 0.1), 4px 4px 0 0 rgba(57, 211, 83, 0.25);
+}
+.terminal-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #39d353;
+  line-height: 1.8;
+}
+.terminal-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(57,211,83,0.4);
+  color: #39d353;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  width: 100%;
+  outline: none;
+  padding: 4px 0;
+}
+.terminal-input::placeholder { color: rgba(57,211,83,0.35); }
+
+/* ── Particle pixel ── */
+@keyframes pixelFloat {
+  0%,100% { transform:translate(0,0); opacity:0.4; }
+  33% { transform:translate(6px,-14px); opacity:0.8; }
+  66% { transform:translate(-8px,6px); opacity:0.2; }
+}
+
+/* ── Selection ── */
+::selection { background: rgba(0,229,255,0.25); color: white; }
